@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../core/constants/app_constants.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/responsive_utils.dart';
 import '../painters/confetti_painter.dart';
+import 'enhanced_wallet.dart';
 
-/// Wallet section combining the wallet icon and confetti effect
+/// Updated wallet section using the enhanced wallet component
 class WalletSection extends StatelessWidget {
   final Animation<double> walletAnimation;
   final Animation<double> confettiProgress;
@@ -28,7 +27,7 @@ class WalletSection extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Confetti effect
+          // Enhanced confetti effect
           AnimatedBuilder(
             animation: confettiProgress,
             builder: (context, child) {
@@ -42,77 +41,13 @@ class WalletSection extends StatelessWidget {
             },
           ),
 
-          // Wallet icon with scale animation
-          ScaleTransition(
-            scale: walletAnimation,
-            child: Container(
-              width: walletSize,
-              height: walletSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    AppColors.primary.withOpacity(0.15),
-                    AppColors.primary.withOpacity(0.05),
-                    Colors.transparent,
-                  ],
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary.withOpacity(0.2),
-                    blurRadius: 40,
-                    spreadRadius: 10,
-                  ),
-                  BoxShadow(
-                    color: AppColors.primary.withOpacity(0.1),
-                    blurRadius: 80,
-                    spreadRadius: 20,
-                  ),
-                ],
-              ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // Wallet icon
-                  Icon(
-                    Icons.account_balance_wallet_rounded,
-                    size: walletSize * 0.5,
-                    color: Colors.white,
-                  ),
-
-                  // Rupee badge
-                  Positioned(
-                    top: walletSize * 0.28,
-                    right: walletSize * 0.2,
-                    child: Container(
-                      width: walletSize * 0.22,
-                      height: walletSize * 0.22,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: AppColors.primaryGradient,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withOpacity(0.5),
-                            blurRadius: 12,
-                            spreadRadius: 2,
-                          ),
-                        ],
-                      ),
-                      child: Center(
-                        child: Text(
-                          rupeeSymbol,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: walletSize * 0.12,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          // Enhanced wallet with glow and particle trails
+          EnhancedWallet(
+            scaleAnimation: walletAnimation,
+            rupeeSymbol: rupeeSymbol,
+            onAnimationComplete: () {
+              // Wallet animation complete - can add callbacks here
+            },
           ),
         ],
       ),
