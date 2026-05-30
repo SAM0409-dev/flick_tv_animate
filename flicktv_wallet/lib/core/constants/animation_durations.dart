@@ -17,7 +17,7 @@ class AnimationDurations {
   static const int      logoDelayMs  = 800;
 
   // ── Confetti burst (1.5 s) ────────────────────────────────────────────
-  static const Duration confettiDuration = Duration(milliseconds: 1200);
+  static const Duration confettiDuration = Duration(milliseconds: 2000);
   static const int      confettiDelayMs  = 1500;
 
   // ── Feature cards (2.0 s + 200 ms stagger) ───────────────────────────
@@ -26,7 +26,7 @@ class AnimationDurations {
   static const int      featureStaggerMs = 200;
 
   // ── CTA button (3.0 s) ────────────────────────────────────────────────
-  static const Duration ctaEntry   = Duration(milliseconds: 500);
+  static const Duration ctaEntry   = Duration(milliseconds: 800);
   static const int      ctaDelayMs  = 3000;
 
   // ── Secondary action (3.2 s) ─────────────────────────────────────────
@@ -44,7 +44,7 @@ class AnimationDurations {
   // ── Curves ────────────────────────────────────────────────────────────
   static const Curve walletCurve    = Curves.easeOut;
   static const Curve slideCurve     = Curves.easeOutCubic;
-  static const Curve ctaCurve       = Curves.easeOutBack;
+  static const Curve ctaCurve       = Curves.elasticOut;
   static const Curve fadeCurve      = Curves.easeIn;
   static const Curve shimmerCurve   = Curves.easeInOut;
 }

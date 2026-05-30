@@ -36,6 +36,7 @@ class OnboardingAnimations {
 
   // ── Secondary action ──────────────────────────────────────────────────
   late final Animation<double> secondaryOpacity;
+  late final Animation<double> logoScale;
 
   // ── initialize ────────────────────────────────────────────────────────
   void initialize(TickerProvider vsync) {
@@ -63,6 +64,9 @@ class OnboardingAnimations {
       controller: logoController,
       beginOffset: const Offset(0.0, 0.40),
       curve: AnimationDurations.slideCurve,
+    );
+    logoScale = Tween<double>(begin: 0.82, end: 1.0).animate(
+      CurvedAnimation(parent: logoController, curve: Curves.easeOutBack),
     );
 
     // CONFETTI
@@ -96,7 +100,7 @@ class OnboardingAnimations {
       );
       featureSlides.add(
         Tween<Offset>(
-          begin: const Offset(0.0, 0.45),
+          begin: const Offset(0.35, 0.0),
           end:   Offset.zero,
         ).animate(interval),
       );

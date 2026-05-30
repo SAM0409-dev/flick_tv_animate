@@ -22,9 +22,11 @@ class WalletGlowPainter extends CustomPainter {
 
     for (int i = 0; i < _rings.length; i++) {
       final ring = _rings[i];
-      // Stagger the pulse phase per ring for a ripple feel
-      final phase   = (pulseValue + i * 0.22) % 1.0;
-      final opacity = ring.baseOpacity * (0.45 + 0.55 * sin(phase * 2 * pi));
+
+      final phase = (pulseValue + i * 0.22) % 1.0;
+
+      final opacity = ring.baseOpacity *
+          (0.5 + 0.5 * sin(phase * 2 * pi));
 
       _drawDashedRing(
         canvas: canvas,
@@ -32,7 +34,9 @@ class WalletGlowPainter extends CustomPainter {
         radius: ring.radius,
         dashCount: ring.dashCount,
         strokeWidth: ring.strokeWidth,
-        color: AppColors.primary.withOpacity(opacity),
+        color: AppColors.primary.withOpacity(
+          opacity.clamp(0.0, 1.0).toDouble(),
+        ),
       );
     }
   }
